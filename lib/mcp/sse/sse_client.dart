@@ -40,10 +40,11 @@ class SSEClient implements McpClient {
 
   ConnectionState _connectionState = ConnectionState.disconnected;
 
-  final Map<String, String> _headers = {
+  /// append serverConfig.env
+  late final Map<String, String> _headers = {
     'Content-Type': 'application/json; charset=utf-8',
     'Accept': 'application/json; charset=utf-8',
-  };
+  }..addAll(_serverConfig.env);
 
   SSEClient({required ServerConfig serverConfig})
       : _serverConfig = serverConfig {
@@ -73,6 +74,8 @@ class SSEClient implements McpClient {
     _isEndpointConfirmed = false;
 
     try {
+      Logger.root.info('headers: $_headers');
+
       Logger.root.info('开始建立SSE连接: ${serverConfig.command}');
       _processStateController.add(const ProcessState.starting());
 

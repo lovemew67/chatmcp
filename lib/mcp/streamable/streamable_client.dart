@@ -78,6 +78,9 @@ class StreamableClient implements McpClient {
   /// 服务器URL
   late final String _url;
 
+  /// append serverConfig.env
+  late final Map<String, String> _env;
+
   /// 会话ID
   String? _sessionId;
 
@@ -106,6 +109,7 @@ class StreamableClient implements McpClient {
             reconnectionOptions ?? const StreamableHTTPReconnectionOptions() {
     if (serverConfig.command.startsWith('http')) {
       _url = serverConfig.command;
+      _env = serverConfig.env;
     } else {
       throw ArgumentError('URL is required for StreamableClient');
     }
@@ -123,6 +127,9 @@ class StreamableClient implements McpClient {
     }
 
     // 如果有授权信息，可以在这里添加
+    headers.addAll(_env);
+
+    Logger.root.info('headers: $headers');
 
     return headers;
   }
